@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer Registry</title>
+
+    <link rel="stylesheet" href="styles.css" />
+    <script src="index.js" defer></script>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container header-grid">
+            <section>
+                <h1 class="site-title">
+                    <a href="/" class="site-title-link">ClientCore</a>
+                </h1>
+                <p class="site-tagline">
+                    A minimal customer registry system.
+                </p>
+            </section>
+
+            <aside class="author-card">
+                <p><strong>Author:</strong> <span id="author-name">Fatema Akter</span></p>
+                <p><strong>Group ID:</strong> <span id="group-id">Group 1</span></p>
+            </aside>
+        </div>
+    </header>
+
+    <main>
+        <div class="container layout">
+
+            <section class="hero-card" aria-labelledby="overview-heading">
+                <h2 id="overview-heading">System Overview</h2>
+                <p>
+                    This customer management interface allows users to add new customers to the registry,
+                    update existing customer information, and remove customer records when needed.
+                </p>
+                <p>
+                    The <strong>Customer Management</strong> area is reserved for create, update, and delete
+                    actions, while the <strong>Customer Records</strong> area displays all customer data
+                    currently stored in the registry.
+                </p>
+            </section>
+
+            <div class="content-grid">
+                <section class="panel" aria-labelledby="customer-management-heading">
+                    <h2 id="customer-management-heading">Customer Management</h2>
+                    <p class="panel-description">
+                        Use this area to add new customers, edit existing customer information, and delete records.
+                    </p>
+
+                    <div class="form-container">
+                        <form id="customerForm">
+                            <input type="hidden" id="customerId" value="">
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName">First Name *</label>
+                                    <input type="text" id="firstName" placeholder="Enter first name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName">Last Name *</label>
+                                    <input type="text" id="lastName" placeholder="Enter last name" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" placeholder="customer@example.com" required>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="phone">Phone</label>
+                                    <input type="tel" id="phone" placeholder="+358 12 3456789">
+                                </div>
+                                <div class="form-group">
+                                    <label for="birthDate">Birth Date</label>
+                                    <input type="date" id="birthDate">
+                                </div>
+                            </div>
+
+                            <div class="form-buttons">
+                                <button type="submit" id="saveBtn" class="btn btn-primary">Add Customer</button>
+                                <button type="button" id="deleteBtn" class="btn btn-danger" style="display: none;">Delete Customer</button>
+                                <button type="button" id="cancelBtn" class="btn btn-secondary">Clear Form</button>
+                            </div>
+                        </form>
+                        <div id="formMessage" class="form-message"></div>
+                    </div>
+                </section>
+
+                <section class="panel" aria-labelledby="customer-records-heading">
+                    <h2 id="customer-records-heading">Customer Records</h2>
+                    <p class="panel-description">
+                        This area displays all customer records currently stored in the registry. Click on any customer to edit.
+                    </p>
+
+                    <div id="customer-list" class="customer-list-container">
+                        <p>Loading customers...</p>
+                    </div>
+                </section>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>A minimal customer registry system.</p>
+        </div>
+    </footer>
+</body>
+
+</html>
